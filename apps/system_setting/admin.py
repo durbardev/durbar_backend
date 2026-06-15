@@ -10,7 +10,7 @@ class UserAdmin(ModelAdmin):
     list_display = ('email', 'is_active', 'is_staff')
     list_filter = ('is_active', 'is_staff')
     search_fields = ('email',)
-    fields = ('email', 'password', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')
+    fields = ('email', 'password', 'is_active', 'is_staff', 'is_superuser')
     readonly_fields = ('password',)
 
 # Identity register in admin

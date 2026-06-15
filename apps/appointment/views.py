@@ -1,23 +1,24 @@
-from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveUpdateDestroyAPIView
-from rest_framework.permissions import AllowAny, IsAdminUser
+from rest_framework.permissions import AllowAny
+from rest_framework.views import APIView
+from utils.helpers import success, error
 
-from .models import Appointment
-from .serializers import AppointmentCreateSerializer, AppointmentSerializer
+from .serializers import AppointmentCreateSerializer
 
 
-class AppointmentCreateView(CreateAPIView):
-    queryset = Appointment.objects.all()
-    serializer_class = AppointmentCreateSerializer
+class AppointmentCreateView(APIView):
     permission_classes = (AllowAny,)
 
-
-class AppointmentListView(ListAPIView):
-    queryset = Appointment.objects.all()
-    serializer_class = AppointmentSerializer
-    permission_classes = (IsAdminUser,)
-
-
-class AppointmentDetailView(RetrieveUpdateDestroyAPIView):
-    queryset = Appointment.objects.all()
-    serializer_class = AppointmentSerializer
-    permission_classes = (IsAdminUser,)
+    def post(self, request):
+        serializer = AppointmentCreateSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return success(
+                status_code=201,
+                message="Appointment created successfully.",
+                data=serializer.data,
+            )
+        return error(
+            status_code=400,
+            message="Failed to create appointment.",
+            errors=serializer.errors,
+        )
