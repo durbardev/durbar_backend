@@ -38,7 +38,7 @@ class AppointmentApiTests(TestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIn("service", response.json())
+        self.assertIn("service", response.json()["errors"])
 
     def test_public_cannot_set_backend_tracking_fields(self):
         response = self.client.post(

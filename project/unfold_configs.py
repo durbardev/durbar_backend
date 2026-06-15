@@ -44,7 +44,7 @@ UNFOLD = {
                 ],
             },
             {
-                "title": "Landing Page Management",
+                "title": "Landing Page",
                 "collapsible": True,
                 "items": [
                     {
@@ -94,13 +94,22 @@ UNFOLD = {
                 ],
             },
             {
-                "title": "Appointment Management",
+                "title": "Appointment",
                 "collapsible": True,
                 "items": [
                     {
                         "title": "Appointments",
                         "icon": "calendar_month",
                         "link": reverse_lazy("admin:appointment_appointment_changelist"),
+                    },
+                ],
+            },
+            {
+                "items": [
+                    {
+                        "title": "Administrators",
+                        "icon": "manage_accounts",
+                        "link": reverse_lazy("admin:system_setting_user_changelist"),
                     },
                 ],
             },
@@ -117,11 +126,6 @@ UNFOLD = {
                         "title": "Social Media",
                         "icon": "public",
                         "link": reverse_lazy("admin:system_setting_socialmedia_changelist"),
-                    },
-                    {
-                        "title": "Admin Users",
-                        "icon": "manage_accounts",
-                        "link": reverse_lazy("admin:system_setting_user_changelist"),
                     },
                 ],
             },
