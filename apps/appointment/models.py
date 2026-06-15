@@ -2,25 +2,25 @@ from django.db import models
 
 
 class Appointment(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        CONFIRMED = "confirmed", "Confirmed"
-        COMPLETED = "completed", "Completed"
-        CANCELLED = "cancelled", "Cancelled"
+    SERVICE_CHOICES = (
+        ("Web Development", "Web Development"),
+        ("Mobile App Development", "Mobile App Development"),
+        ("Brand and Marketing", "Brand and Marketing"),
+        ("Full Package", "Full Package"),
+    )
 
     name = models.CharField(max_length=150)
     email = models.EmailField()
-    phone_number = models.CharField(max_length=30, blank=True)
-    service = models.CharField(max_length=150, blank=True)
-    preferred_date = models.DateField()
-    preferred_time = models.TimeField(blank=True, null=True)
+    service = models.CharField(max_length=50, choices=SERVICE_CHOICES, default="Web Development")
+    date = models.DateField()
     message = models.TextField(blank=True)
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    is_responded = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ("preferred_date", "preferred_time")
+        ordering = ("-created_at",)
 
     def __str__(self):
-        return f"{self.name} - {self.preferred_date} {self.preferred_time}"
+        return f"{self.name} - {self.date}"
